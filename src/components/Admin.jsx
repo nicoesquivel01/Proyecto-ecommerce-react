@@ -13,4 +13,4 @@ export default function Admin() {
             <p>Componente Admin</p>
         </div>
     )
-}
+} 

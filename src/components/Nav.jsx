@@ -6,7 +6,7 @@ import { CarritoContext } from "../context/carritoContext";
 import { useAuthContext } from "../context/AuthContext";
 
 
-function Nav({}) {  
+function Nav() {  
     const {productos} = useContext(CarritoContext)
     const { admin, user} = useAuthContext();
     return (  
@@ -17,9 +17,9 @@ function Nav({}) {
                 <li><Link to="/contacto" className="nav-link">Contacto</Link></li>  
                 <li><Link to="/about" className="nav-link">Nosotros</Link></li>   
                 <li><Link to="/carrito" className="nav-link">Carrito <FiShoppingCart /> <span/>{productos.length > 0 ? productos.length : ""}<span/> </Link></li>
-            {user ? <li><Link to="/admin" className="nav-link">Admin</Link></li>  : <></>}
+            {  admin ? <li><Link to="/admin" className="nav-link">Admin</Link></li>  : <></>}
                 <li><Link to="/login" className="nav-link">Login</Link></li>
-            {user ? <li><Link to="/admin/agregarProductos" className="nav-link">AgregarProductos</Link></li> : <></>} 
+            {admin ? <li><Link to="/admin/agregarProductos" className="nav-link">AgregarProductos</Link></li> : <></>} 
             </ul>  
         </nav>  
     );  

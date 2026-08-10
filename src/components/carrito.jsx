@@ -2,13 +2,13 @@ import CarritoCard from "./CarritoCard"
 import "../styles/carrito.css"
 import { useContext } from "react"
 import { CarritoContext } from "../context/carritoContext"
-import { Navigate } from "react-router-dom";
-import { useAuthContext } from "../context/AuthContext";
+
+
 
 
 
     function Carrito({}) {
-        const{user} = useAuthContext();
+        
         const {productos, vaciarCarrito, borrarProductoCarrito} = useContext(CarritoContext);
         const total = productos.reduce(
         (subTotal, producto) => subTotal + producto.price * producto.cantidad, 0
@@ -22,11 +22,6 @@ import { useAuthContext } from "../context/AuthContext";
         vaciarCarrito()
     }
 
-    if(!user){
-        return(
-            <Navigate to="/login" replace/>
-        )
-    } 
         
 return(
     <div className="carritoContainer">

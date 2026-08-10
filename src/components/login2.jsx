@@ -123,31 +123,6 @@ function Login2() {
 
     )
   }
-  // return (
-  //   <div>
-  //   <form onSubmit={handleSubmit}>
-  //     <h2>Iniciar sesión</h2>
-  //     <div>
-  //       <label>Usuario:</label>
-  //       <input
-  //         type="text"
-  //         value={usuario}
-  //         onChange={(e) => setUsuario(e.target.value)}
-  //       />
-  //     </div>
-  //     <div>
-  //       <label>Contraseña:</label>
-  //       <input
-  //         type="password"
-  //         value={password}
-  //         onChange={(e) => setPassword(e.target.value)}
-  //       />
-  //     </div>
-  //     <button type="submit">Iniciar sesión</button>
-  //   </form>
-   
-    
-  //   </div>
-  // );
+  
 }
 export default Login2;

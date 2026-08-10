@@ -1,8 +1,6 @@
 import Card from "./card";
 import "../styles/productos.css"
-import Carrito from "./carrito";
 import { useEffect, useState } from 'react';
-import CarritoCard from "./CarritoCard";
 
 
 

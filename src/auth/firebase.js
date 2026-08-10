@@ -19,51 +19,64 @@ const app = initializeApp(firebaseConfig);
 const provider = new GoogleAuthProvider();
 const auth = getAuth();
 
-export function crearUsuario(email, password){
-    return(
-        new Promise((res, rej) =>{
-createUserWithEmailAndPassword(auth, email, password)
-.then((userCredential) => {
-    // Signed up 
-    console.log("credenciales" , userCredential)
-    const user = userCredential.user;
-    console.log(user)
-    res(user)
-    // ...
-})
-.catch((error) => {
-    console.log(error.code, error.message)
-    const errorCode = error.code;
-    const errorMessage = error.message;
-    rej(error)
-    // ..
-});
-        })
-    )
+// export function crearUsuario(email, password){
+//     return(
+//         new Promise((res, rej) =>{
+// createUserWithEmailAndPassword(auth, email, password)
+// .then((userCredential) => {
+//     // Signed up 
+//     console.log("credenciales" , userCredential)
+//     const user = userCredential.user;
+//     console.log(user)
+//     res(user)
+//     // ...
+// })
+// .catch((error) => {
+//     console.log(error.code, error.message)
+//     const errorCode = error.code;
+//     const errorMessage = error.message;
+//     rej(error)
+//     // ..
+// });
+//         })
+//     )
     
 
+// }
+
+export function crearUsuario(email, password) {
+    return createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+            return userCredential.user;
+        });
 }
 
-export function loginEmailPass(email, password){
-    return(
-        new Promise((res, rej) =>{
-        signInWithEmailAndPassword(auth, email, password)
+// export function loginEmailPass(email, password){
+//     return(
+//         new Promise((res, rej) =>{
+//         signInWithEmailAndPassword(auth, email, password)
+//         .then((userCredential) => {
+//         // Signed in
+//         console.log("credenciales" , userCredential)
+//         const user = userCredential.user;
+//         console.log(user)
+//         res(user)
+
+
+//     })
+//     .catch((error) => {
+//         console.log(error.code, error.message)
+//         const errorCode = error.code;
+//         const errorMessage = error.message;
+//         rej(error)
+//     });
+//         } 
+//     ))
+
+// }
+    export function loginEmailPass(email, password) {
+    return signInWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
-        // Signed in
-        console.log("credenciales" , userCredential)
-        const user = userCredential.user;
-        console.log(user)
-        res(user)
-
-
-    })
-    .catch((error) => {
-        console.log(error.code, error.message)
-        const errorCode = error.code;
-        const errorMessage = error.message;
-        rej(error)
-    });
-        } 
-    ))
-
+            return userCredential.user;
+        });
 }

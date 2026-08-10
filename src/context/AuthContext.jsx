@@ -6,14 +6,14 @@ const [user, setUser] = useState(null);
 const [admin, setAdmin] = useState(false);
 
 
-const login = (username) => {
+const login = (user) => {
     // Simulando la creación de un token (en una app real, esto sería generado por un servidor)
-    const token = `fake-token-${username}`;
-    if(username == "admin3@gmail.com"){
+    const token = `fake-token-${user}`;
+    if(user.email === "test@gmail.com"){
     setAdmin(true)
     }
     localStorage.setItem('authToken', token);
-    setUser(username);
+    setUser(user);
 };
 const logout = () => {
     localStorage.removeItem('authToken');

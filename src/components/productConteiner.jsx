@@ -1,12 +1,10 @@
 import Card from "./card";
 import "../styles/productos.css"
-import Carrito from "./carrito";
 import { useEffect, useState } from 'react';
-import CarritoCard from "./CarritoCard";
 
 
 
-function ProductosConteiner({fuctionCarrito}) { 
+function ProductosConteiner() { 
 
     const [productos, setProductos] = useState ([])
     // const [productosCarrito, setProductosCarrito] = useState([])

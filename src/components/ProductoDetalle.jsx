@@ -5,7 +5,7 @@ import { dispararSweet } from "../assets/sweerAlert";
 import { CarritoContext } from "../context/carritoContext";
 
 
-function ProductoDetalle({}) {
+function ProductoDetalle() {
   const{agregarAlCarrito} = useContext(CarritoContext);
 
   
@@ -31,12 +31,6 @@ function ProductoDetalle({}) {
     if (cantidad > 1) setCantidad(cantidad - 1);
   }
 
-
-  // function funcionCarrito() {
-  //   if (cantidad < 1) return;
-  //   dispararSweet("Producto Agregado", "El producto fue agregado al carrito con éxito", "success", "Cerrar");
-  //   agregarAlCarrito({ ...producto, cantidad });
-  // }
 
   
     useEffect(() => {

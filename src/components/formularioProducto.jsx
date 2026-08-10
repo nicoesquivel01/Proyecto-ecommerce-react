@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { agregarProducto } from "../assets/requests";
-import { data, Navigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { dispararSweet } from "../assets/sweerAlert";
 import { useAuthContext } from "../context/AuthContext";
 
@@ -18,7 +18,7 @@ const validarFormulario = () => {
   if (!producto.name.trim()) {
     nuevosErrores.name = 'El nombre es obligatorio.';
   }
-  if (!producto.price || producto.precio <= 0) {
+  if (!producto.price || producto.price <= 0) {
     nuevosErrores.price = 'El precio debe ser mayor a 0.';
   }
   if (!producto.description.trim() || producto.description.length < 10) {
@@ -48,17 +48,12 @@ const handleSubmit2 =  (e) => {
         }
       }  ;
 
-      // if(!admin){
-      //   return(
-      //       <Navigate to="/login" replace/>
-      //   )
-      // }
-const handleSubmit = (e) => {
-    
-    e.preventDefault();
-    onAgregar(producto); // Llamada a la función para agregar el producto
-    setProducto({ name: '', price: '', description: '' }); // Limpiar el formulario
-};
+      if(!admin){
+       return(
+           <Navigate to="/login" replace/>
+        )
+       }
+
 
     return ( 
     <form onSubmit={handleSubmit2}>

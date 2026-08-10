@@ -1,5 +1,5 @@
 import Imagen from "../assets/varelatech.jpeg"
-import Carrito from "./carrito";
+
 
 function Header() {  
     
